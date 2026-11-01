@@ -97,5 +97,12 @@ export const routesMeta = [
     title: 'PDF 壓縮 | Web Tools',
     description: '免費線上 PDF 壓縮工具，於瀏覽器本機壓縮 PDF 檔案，不上傳伺服器，支援自訂壓縮等級與影像品質。',
     keywords: 'PDF壓縮,壓縮PDF,PDF縮小,減少PDF大小,PDF Compressor,線上壓縮'
+  },
+  {
+    path: '/pdf-password',
+    name: 'PdfPassword',
+    title: 'PDF 密碼移除 / 加密 | Web Tools',
+    description: '免費線上 PDF 密碼移除與加密工具，支援批量處理多個 PDF，檔案完全在瀏覽器本機處理，不會上傳。',
+    keywords: 'PDF密碼移除,PDF解密,PDF加密,批量PDF,PDF Password Remover'
   }
 ]

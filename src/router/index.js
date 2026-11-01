@@ -24,6 +24,7 @@ const RegexTester = () => import('@/views/RegexTester.vue')
 const PortPicker = () => import('@/views/PortPicker.vue')
 const IpLookup = () => import('@/views/IpLookup.vue')
 const PdfCompressor = () => import('@/views/PdfCompressor.vue')
+const PdfPassword = () => import('@/views/PdfPassword.vue')
 
 const componentMap = {
   Home,
@@ -39,7 +40,8 @@ const componentMap = {
   RegexTester,
   PortPicker,
   IpLookup,
-  PdfCompressor
+  PdfCompressor,
+  PdfPassword
 }
 
 // 從設定檔產生路由

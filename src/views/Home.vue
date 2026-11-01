@@ -154,6 +154,14 @@ export default {
                 isExternal: false,
                 category: '小工具',
                 categoryEn: 'Tools'
+            },
+            {
+                name: 'PDF 密碼',
+                nameZh: 'PDF 密碼移除 / 加密',
+                path: '/pdf-password',
+                isExternal: false,
+                category: '小工具',
+                categoryEn: 'Tools'
             }
         ];
 

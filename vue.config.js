@@ -7,6 +7,10 @@ module.exports = defineConfig({
   productionSourceMap: false,
   
   configureWebpack: {
+    // qpdf-wasm 的 Node 分支會 require 這些模組，瀏覽器端不需要
+    resolve: {
+      fallback: { fs: false, path: false, crypto: false }
+    },
     plugins: [
       new webpack.DefinePlugin({
         __VUE_OPTIONS_API__: JSON.stringify(true),
@@ -79,5 +83,12 @@ module.exports = defineConfig({
       .add(/node_modules[\\/]\.pnpm[\\/]pdfjs-dist@[^\\/]+[\\/]node_modules[\\/]pdfjs-dist/)
       .add(/node_modules[\\/]pdfjs-dist/)
       .end()
+
+    // qpdf.wasm 以靜態檔案輸出，執行時再 fetch
+    config.module
+      .rule('qpdf-wasm')
+      .test(/qpdf\.wasm$/)
+      .type('asset/resource')
+      .set('generator', { filename: 'wasm/[name].[contenthash:8][ext]' })
   }
 })
