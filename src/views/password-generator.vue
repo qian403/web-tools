@@ -71,11 +71,22 @@
 
             <!-- 產生密碼 & 顯示結果 -->
             <div class="button-container">
-                <Button variant="primary" @click="generatePassword" aria-label="產生隨機密碼">產生密碼</Button>
+                <Button variant="primary" @click="generatePassword" aria-label="產生隨機密碼">
+                    {{ generatedPassword ? '重新產生' : '產生密碼' }}
+                </Button>
             </div>
-            <div v-if="generatedPassword" class="result">
-                <p>產生的密碼：<strong>{{ generatedPassword }}</strong></p>
-                <Button variant="success" size="small" @click="copyToClipboard" aria-label="複製密碼到剪貼簿">複製密碼</Button>
+            <div class="result" :class="{ empty: !generatedPassword }">
+                <template v-if="generatedPassword">
+                    <button
+                        type="button"
+                        class="password-display"
+                        :class="{ long: generatedPassword.length > 24 }"
+                        title="點擊複製"
+                        @click="copyToClipboard"
+                    >{{ generatedPassword }}</button>
+                    <Button variant="success" size="small" @click="copyToClipboard" aria-label="複製密碼到剪貼簿">複製密碼</Button>
+                </template>
+                <span v-else class="result-placeholder">點擊上方按鈕產生密碼</span>
             </div>
         </div>
     </div>
@@ -114,26 +125,42 @@ export default {
                 chars += '!@#$%^&*()_+-=[]{}|;:,.<>/?'
             }
 
+            // 使用 crypto.getRandomValues 取代 Math.random，並以拒絕取樣避免取模偏差
+            const limit = Math.floor(0x100000000 / chars.length) * chars.length
+            const buf = new Uint32Array(1)
             let password = ''
-            for (let i = 0; i < this.passwordLength; i++) {
-                password += chars.charAt(Math.floor(Math.random() * chars.length))
+            while (password.length < this.passwordLength) {
+                crypto.getRandomValues(buf)
+                if (buf[0] < limit) password += chars[buf[0] % chars.length]
             }
             this.generatedPassword = password
         },
-        copyToClipboard() {
+        async copyToClipboard() {
             if (!this.generatedPassword) return
-            navigator.clipboard.writeText(this.generatedPassword)
-                .then(() => {
-                    this.showToast('已複製到剪貼簿！', 'success')
-                })
-                .catch(() => {
-                    this.showToast('複製失敗，請手動複製', 'error')
-                })
+            try {
+                // navigator.clipboard 只在 HTTPS / localhost 可用
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(this.generatedPassword)
+                } else {
+                    this.fallbackCopy(this.generatedPassword)
+                }
+                this.showToast('已複製到剪貼簿！', 'success')
+            } catch {
+                this.showToast('複製失敗，請手動複製', 'error')
+            }
+        },
+        fallbackCopy(text) {
+            const el = document.createElement('textarea')
+            el.value = text
+            el.style.position = 'fixed'
+            el.style.opacity = '0'
+            document.body.appendChild(el)
+            el.select()
+            const ok = document.execCommand('copy')
+            document.body.removeChild(el)
+            if (!ok) throw new Error('execCommand failed')
         },
         showToast(message, type = 'info') {
-            
-
-
             const toast = document.createElement('div')
             toast.className = `toast toast-${type}`
             toast.textContent = message
@@ -258,10 +285,53 @@ input[type="range"] {
 
 /* 密碼結果顯示區 */
 .result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    min-height: 160px;
     text-align: center;
     background-color: var(--secondary-bg);
     padding: var(--spacing-lg);
     border-radius: var(--border-radius);
     margin-top: var(--spacing-lg);
+}
+
+.result.empty {
+    background-color: transparent;
+    border: 1px dashed var(--border-gray);
+}
+
+.result-placeholder {
+    color: var(--text-gray-dark);
+    font-size: 0.95rem;
+}
+
+.password-display {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-gray);
+    border-radius: var(--border-radius);
+    background-color: var(--primary-bg);
+    color: var(--primary-blue);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: var(--font-2xl);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    user-select: all;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.password-display.long {
+    font-size: var(--font-lg);
+}
+
+.password-display:hover {
+    border-color: var(--primary-blue);
 }
 </style>
