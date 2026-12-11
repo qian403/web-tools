@@ -104,5 +104,26 @@ export const routesMeta = [
     title: 'PDF 密碼移除 / 加密 | Web Tools',
     description: '免費線上 PDF 密碼移除與加密工具，支援批量處理多個 PDF，檔案完全在瀏覽器本機處理，不會上傳。',
     keywords: 'PDF密碼移除,PDF解密,PDF加密,批量PDF,PDF Password Remover'
+  },
+  {
+    path: '/pdf-merge-split',
+    name: 'PdfMergeSplit',
+    title: 'PDF 合併 / 分割 | Web Tools',
+    description: '免費線上 PDF 合併與分割工具，可調整檔案順序、指定頁碼範圍拆分，完全在瀏覽器本機處理，不上傳伺服器。',
+    keywords: 'PDF合併,PDF分割,合併PDF,拆分PDF,PDF頁面擷取,PDF Merge,PDF Split'
+  },
+  {
+    path: '/json-formatter',
+    name: 'JsonFormatter',
+    title: 'JSON 格式化 | Web Tools',
+    description: '免費線上 JSON 格式化與驗證工具，可美化、壓縮 JSON，並標示語法錯誤位置。',
+    keywords: 'JSON格式化,JSON驗證,JSON美化,JSON壓縮,JSON Formatter,JSON Validator'
+  },
+  {
+    path: '/hash-calculator',
+    name: 'HashCalculator',
+    title: 'Hash 計算 | Web Tools',
+    description: '免費線上 Hash 計算工具，計算文字或檔案的 MD5、SHA-1、SHA-256、SHA-512，並可比對校驗碼，檔案不上傳。',
+    keywords: 'Hash計算,雜湊,MD5,SHA1,SHA256,SHA512,檔案校驗,Checksum'
   }
 ]

@@ -162,6 +162,30 @@ export default {
                 isExternal: false,
                 category: '小工具',
                 categoryEn: 'Tools'
+            },
+            {
+                name: 'PDF 合併/分割',
+                nameZh: 'PDF 合併 / 分割',
+                path: '/pdf-merge-split',
+                isExternal: false,
+                category: '小工具',
+                categoryEn: 'Tools'
+            },
+            {
+                name: 'JSON 格式化',
+                nameZh: 'JSON 格式化 / 驗證',
+                path: '/json-formatter',
+                isExternal: false,
+                category: '小工具',
+                categoryEn: 'Tools'
+            },
+            {
+                name: 'Hash 計算',
+                nameZh: 'Hash 雜湊計算',
+                path: '/hash-calculator',
+                isExternal: false,
+                category: '小工具',
+                categoryEn: 'Tools'
             }
         ];
 

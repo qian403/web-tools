@@ -25,6 +25,9 @@ const PortPicker = () => import('@/views/PortPicker.vue')
 const IpLookup = () => import('@/views/IpLookup.vue')
 const PdfCompressor = () => import('@/views/PdfCompressor.vue')
 const PdfPassword = () => import('@/views/PdfPassword.vue')
+const PdfMergeSplit = () => import('@/views/PdfMergeSplit.vue')
+const JsonFormatter = () => import('@/views/JsonFormatter.vue')
+const HashCalculator = () => import('@/views/HashCalculator.vue')
 
 const componentMap = {
   Home,
@@ -41,7 +44,10 @@ const componentMap = {
   PortPicker,
   IpLookup,
   PdfCompressor,
-  PdfPassword
+  PdfPassword,
+  PdfMergeSplit,
+  JsonFormatter,
+  HashCalculator
 }
 
 // 從設定檔產生路由
